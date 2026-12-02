@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Korner Flag · Krish Naik Gaunekar</title>
+  <meta name="description" content="A soccer analytics system that turns match footage into player speed, distance, possession and heatmaps using computer vision." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="project.css" />
+</head>
+<body>
+
+  <header class="p-header">
+    <div class="wrap">
+      <a class="p-logo" href="../index.html">KNG</a>
+      <a class="p-back" href="../index.html#projects-anchor">← All projects</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="p-hero">
+      <div class="wrap">
+        <span class="p-tag">Computer vision · 2026</span>
+        <h1 class="p-title">Korner Flag</h1>
+        <p class="p-lede">A soccer analytics system that takes ordinary match footage and turns it into player speed, distance covered, possession and heatmaps, measured on a real pitch.</p>
+
+        <dl class="p-facts">
+          <div class="p-fact"><dt>Role</dt><dd>Lead developer, team of three</dd></div>
+          <div class="p-fact"><dt>When</dt><dd>Jan to Sep 2026</dd></div>
+          <div class="p-fact"><dt>Status</dt><dd>Archived</dd></div>
+          <div class="p-fact"><dt>Focus</dt><dd>Tracking and calibration</dd></div>
+        </dl>
+
+        <figure class="p-shot">
+          <img src="../shots/korner-flag.jpg" alt="Annotated match frame with each player circled and numbered, showing their speed and distance, and a panel with each team's ball-control percentage" />
+          <figcaption>Annotated match output: every player circled and numbered with speed and distance, plus a team ball-control panel.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="wrap p-body">
+      <section class="p-section">
+        <h2>The problem</h2>
+        <p>Match video shows you what happened, but it does not tell you how far a player ran, how fast they were moving or which team really controlled the ball. Getting those numbers usually means tracking hardware or a paid service. I wanted to see how much of that could be recovered from the footage alone.</p>
+        <p>The catch is that a camera sees the pitch at an angle. A player near the far touchline covers fewer pixels per metre than one close to the camera, so any measurement taken straight from the image is wrong. Every position has to be mapped back onto the real pitch before it means anything.</p>
+      </section>
+
+      <section class="p-section">
+        <h2>How it works</h2>
+        <p>Each frame goes through a short pipeline:</p>
+        <ul>
+          <li>A fine-tuned YOLOv8 model detects the players and the ball.</li>
+          <li>BoT-SORT links those detections from frame to frame so each player keeps the same ID.</li>
+          <li>A keypoint model finds known points on the pitch markings, and a homography maps the frame onto a real FIFA pitch template.</li>
+          <li>With every player placed in pitch coordinates, the system computes speed, distance, possession and heatmaps.</li>
+          <li>An event layer detects passes, shots and assists, with ball-physics guards that filter out moves the ball could not actually make.</li>
+        </ul>
+      </section>
+
+      <section class="p-section">
+        <h2>What I did</h2>
+        <p>I was the lead developer on a three-person team, and I owned tracking and calibration. That meant getting BoT-SORT to hold player identities through a match, and building the step that turns pixel positions into metres on the pitch.</p>
+        <p>Calibration was the hardest part, because every number downstream depends on it. If the homography is off by a couple of metres, speeds and distances drift and heatmaps smear into the wrong zones. I measured the error against a real FIFA pitch template on test matches and kept working on it until the positions were accurate enough to trust the stats built on top of them.</p>
+        <p>I also worked on event detection. Raw ball tracks are noisy, so the ball-physics guards reject passes and shots that would need the ball to move in impossible ways.</p>
+        <p>We stopped development in fall 2026, and the project is now archived.</p>
+      </section>
+
+      <section class="p-section">
+        <h2>Results</h2>
+        <ul>
+          <li>Calibration reached about half a metre of error: 0.49 m and 0.58 m on two test matches, measured against a real FIFA pitch template.</li>
+          <li>The fine-tuned detector reached 96% recall on ground truth.</li>
+        </ul>
+      </section>
+
+      <section class="p-section">
+        <h2>Built with</h2>
+        <ul class="p-stack">
+          <li>Python</li>
+          <li>YOLOv8</li>
+          <li>BoT-SORT</li>
+          <li>Homography</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="p-next">
+    <div class="wrap">
+      <span>Next project</span>
+      <a href="skillshare.html">SkillShare →</a>
+    </div>
+  </footer>
+
+</body>
+</html>

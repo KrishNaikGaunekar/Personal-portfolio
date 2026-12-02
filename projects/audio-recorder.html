@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Audio Recorder · Krish Naik Gaunekar</title>
+  <meta name="description" content="A recorder that captures an analog signal with a comparator-based ADC and plays it back through an R-2R resistor-ladder DAC." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="project.css" />
+</head>
+<body>
+
+  <header class="p-header">
+    <div class="wrap">
+      <a class="p-logo" href="../index.html">KNG</a>
+      <a class="p-back" href="../index.html#projects-anchor">← All projects</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="p-hero">
+      <div class="wrap">
+        <span class="p-tag">Circuits · ECE 212 · 2026</span>
+        <h1 class="p-title">Audio Recorder</h1>
+        <p class="p-lede">A recorder that turns an analog signal into numbers, stores it, and plays it back. I built both converters from basic parts, one out of resistors and the other around a comparator.</p>
+
+        <dl class="p-facts">
+          <div class="p-fact"><dt>Role</dt><dd>Circuit, logic and board layout</dd></div>
+          <div class="p-fact"><dt>When</dt><dd>Fall 2026</dd></div>
+          <div class="p-fact"><dt>Status</dt><dd>Complete</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="wrap p-body">
+      <section class="p-section">
+        <h2>The problem</h2>
+        <p>Most of what I had built in ECE 212 up to this point was purely digital. Every signal was a zero or a one. Real sensors and speakers do not work that way. A microphone puts out a voltage that matters at every level, and a speaker needs one back. To connect digital logic to that world you need a way to convert in both directions.</p>
+        <p>This project asked me to build those converters myself instead of using a ready-made chip, and then use them to make a working recorder.</p>
+      </section>
+
+      <section class="p-section">
+        <h2>How it works</h2>
+        <p>The recorder has two halves that share most of their hardware.</p>
+        <ul>
+          <li><strong>Playback (DAC).</strong> An R-2R resistor ladder turns a digital value into a voltage. Each bit switches one branch of the ladder, and the output steps up and down with the number.</li>
+          <li><strong>Recording (ADC).</strong> An MCP6546 comparator checks the incoming signal against the voltage the DAC is putting out. The logic adjusts the DAC value based on whether the input is higher or lower, and settles on the number that matches.</li>
+          <li><strong>Memory.</strong> Samples are saved into one of several memory banks, so more than one recording can be kept and chosen for playback.</li>
+          <li><strong>Display.</strong> An LED bar and a seven-segment display show what the recorder is doing.</li>
+        </ul>
+        <p>The part I like most is that the DAC does double duty. The same resistor ladder that plays the recording back is also the reference the ADC measures against.</p>
+      </section>
+
+      <section class="p-section">
+        <h2>What I did</h2>
+        <p>I built the R-2R ladder and the comparator circuit, wrote the control logic in Verilog, and tested each piece in simulation before running it on hardware. The ADC was the hardest part. The comparator only gives one bit of information at a time, so the logic has to step through each conversion in the right order and know when it is done.</p>
+        <p>Once the circuit worked, I laid it out as a printed circuit board and built a 3D model of the board in early November 2026.</p>
+      </section>
+
+      <section class="p-section">
+        <h2>Built with</h2>
+        <ul class="p-stack">
+          <li>R-2R resistor ladder</li>
+          <li>MCP6546 comparator</li>
+          <li>Verilog</li>
+          <li>KiCad</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="p-next">
+    <div class="wrap">
+      <span>Next project</span>
+      <a href="groupcart.html">GroupCart →</a>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Chat to Vault · Krish Naik Gaunekar</title>
+  <meta name="description" content="A Python converter that turns Claude and ChatGPT data exports into linked Markdown notes in an Obsidian vault." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="project.css" />
+</head>
+<body>
+
+  <header class="p-header">
+    <div class="wrap">
+      <a class="p-logo" href="../index.html">KNG</a>
+      <a class="p-back" href="../index.html#projects-anchor">← All projects</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="p-hero">
+      <div class="wrap">
+        <span class="p-tag">Python · 2026</span>
+        <h1 class="p-title">Chat to Vault</h1>
+        <p class="p-lede">A converter that turns my Claude and ChatGPT history into one Markdown note per conversation in my Obsidian vault, linked into the rest of my notes.</p>
+
+        <dl class="p-facts">
+          <div class="p-fact"><dt>Role</dt><dd>Solo project</dd></div>
+          <div class="p-fact"><dt>When</dt><dd>Jun 2026</dd></div>
+          <div class="p-fact"><dt>Status</dt><dd>Running daily</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="wrap p-body">
+      <section class="p-section">
+        <h2>The problem</h2>
+        <p>A lot of my thinking happens in chats with AI assistants. Those conversations sat inside two separate apps, cut off from my notes. I could not search them alongside everything else, and nothing connected them to the topics they were about.</p>
+        <p>Both Claude and ChatGPT offer an official data export. I wanted to take those exports and make the conversations part of my vault.</p>
+      </section>
+
+      <section class="p-section">
+        <h2>How it works</h2>
+        <ul>
+          <li><strong>Read the exports.</strong> It takes the official data export files from Claude and ChatGPT.</li>
+          <li><strong>One note per chat.</strong> Each conversation becomes its own Markdown note in my Obsidian vault.</li>
+          <li><strong>Recover the real thread.</strong> ChatGPT stores each chat as a tree, because edits and regenerations create branches. The converter starts from the current message and walks back to rebuild the thread I actually saw.</li>
+          <li><strong>Link the notes.</strong> Once a day, a local model running through Ollama reads each note and adds three to six topic links, so the chats join the vault's graph.</li>
+        </ul>
+      </section>
+
+      <section class="p-section">
+        <h2>What I did</h2>
+        <p>I wrote the converter in Python and set up the daily linking pass with a local model.</p>
+        <p>The hardest part was the ChatGPT format. A chat there is not a simple list of messages. Every edit or regenerated answer adds a branch, so reading the file top to bottom would mix abandoned replies in with the real conversation. Walking back from the current message gave me the version of each chat that I had actually read.</p>
+      </section>
+
+      <section class="p-section">
+        <h2>Results</h2>
+        <p>The ChatGPT export alone produced 647 notes. The linking pass runs every day, and the conversations now sit in my vault's graph next to the notes on the same topics.</p>
+      </section>
+
+      <section class="p-section">
+        <h2>Built with</h2>
+        <ul class="p-stack">
+          <li>Python</li>
+          <li>Ollama</li>
+          <li>Obsidian</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="p-next">
+    <div class="wrap">
+      <span>Next project</span>
+      <a href="always-on-terminals.html">Always-on Terminals →</a>
+    </div>
+  </footer>
+
+</body>
+</html>

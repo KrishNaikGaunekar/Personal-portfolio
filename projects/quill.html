@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Quill · Krish Naik Gaunekar</title>
+  <meta name="description" content="Quill is my Obsidian plugin for fast Apple Pencil handwriting and PDF annotation on the iPad." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="project.css" />
+</head>
+<body>
+
+  <header class="p-header">
+    <div class="wrap">
+      <a class="p-logo" href="../index.html">KNG</a>
+      <a class="p-back" href="../index.html#projects-anchor">← All projects</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="p-hero">
+      <div class="wrap">
+        <span class="p-tag">Obsidian plugin · 2026</span>
+        <h1 class="p-title">Quill</h1>
+        <p class="p-lede">My own Obsidian plugin for handwriting and PDF annotation. I built it so I can take pen notes on an iPad and keep them right next to my typed notes.</p>
+
+        <dl class="p-facts">
+          <div class="p-fact"><dt>Role</dt><dd>Solo developer</dd></div>
+          <div class="p-fact"><dt>When</dt><dd>2026</dd></div>
+          <div class="p-fact"><dt>Status</dt><dd>In active development</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="wrap p-body">
+      <section class="p-section">
+        <h2>The problem</h2>
+        <p>I keep my typed course notes in Obsidian, but a lot of my studying happens with a pen: working problems, marking up lecture slides and sketching circuits. Those pen notes ended up in a separate app, away from everything else. I wanted handwriting and PDF markup to live in the same place as my typed notes, and I wanted the pen to feel fast enough that I would actually use it.</p>
+      </section>
+
+      <section class="p-section">
+        <h2>How it works</h2>
+        <p>Quill adds its own file type to Obsidian. Each file is either an infinite canvas or a notebook of pages, and a notebook can be built on top of a PDF.</p>
+        <ul>
+          <li>The Apple Pencil draws. One finger pans, two fingers pinch to zoom, and two- and three-finger taps undo and redo, so my palm never leaves marks.</li>
+          <li>A floating toolbar has pen presets, a highlighter, a stroke eraser and a lasso for moving, scaling, recoloring and deleting strokes.</li>
+          <li>To annotate a PDF, I pick "Annotate with Quill" from the PDF's file menu. Quill saves the ink in a separate file next to it, so the original PDF is never changed.</li>
+          <li>Notes can be embedded in a regular note as a thumbnail, and exported back to PDF with the original pages and the ink on top.</li>
+          <li>Version 0.11, in November 2026, added a select tool and a text editor.</li>
+        </ul>
+      </section>
+
+      <section class="p-section">
+        <h2>What I did</h2>
+        <p>I wrote the whole plugin in plain TypeScript on top of the Obsidian plugin API, with no UI framework. The hardest part has been making the pen feel instant on an iPad. Each view draws in three layers: a background layer for PDF pages and paper templates, a layer of finished strokes that are cached as bitmaps, and a small layer that only holds the stroke in progress. While I pan or zoom, Quill just moves the existing bitmaps and redraws them at the new size once the gesture stops. I also had to watch memory closely, since the iPad has much less room than a desktop.</p>
+        <p>I designed the file format to be plain JSON with one stroke per line. That keeps the files readable and makes sync conflicts easier to sort out. I test the plugin with unit tests and a stress script that generates thousands of fake strokes so I can check frame times.</p>
+        <p>Testing the newest version on the iPad is still on my list.</p>
+      </section>
+
+      <section class="p-section">
+        <h2>Built with</h2>
+        <ul class="p-stack">
+          <li>TypeScript</li>
+          <li>Obsidian plugin API</li>
+          <li>perfect-freehand</li>
+          <li>pdf.js</li>
+          <li>esbuild</li>
+          <li>Vitest</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="p-next">
+    <div class="wrap">
+      <span>Next project</span>
+      <a href="study-kit.html">Study Kit &amp; Study Tab →</a>
+    </div>
+  </footer>
+
+</body>
+</html>

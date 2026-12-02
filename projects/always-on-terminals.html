@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Always-on Terminals · Krish Naik Gaunekar</title>
+  <meta name="description" content="Private remote access from college to my home GPU desktop, with terminal sessions that survive disconnects and restarts." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="project.css" />
+</head>
+<body>
+
+  <header class="p-header">
+    <div class="wrap">
+      <a class="p-logo" href="../index.html">KNG</a>
+      <a class="p-back" href="../index.html#projects-anchor">← All projects</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="p-hero">
+      <div class="wrap">
+        <span class="p-tag">Infrastructure · 2026</span>
+        <h1 class="p-title">Always-on Terminals</h1>
+        <p class="p-lede">Remote access to my home GPU desktop from college, so I can start work there and pick it up later from my laptop or phone.</p>
+
+        <dl class="p-facts">
+          <div class="p-fact"><dt>Role</dt><dd>Solo project</dd></div>
+          <div class="p-fact"><dt>When</dt><dd>Aug to Oct 2026</dd></div>
+          <div class="p-fact"><dt>Status</dt><dd>In daily use</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="wrap p-body">
+      <section class="p-section">
+        <h2>The problem</h2>
+        <p>My desktop at home has an RTX 3080, and that card runs my local AI tools. At college I only have my laptop.</p>
+        <p>I needed a way to use the desktop from school that stayed private, kept working after the machine restarted on its own, and did not lose my work when I closed the laptop.</p>
+      </section>
+
+      <section class="p-section">
+        <h2>How it works</h2>
+        <ul>
+          <li><strong>A private network.</strong> Tailscale puts the desktop, my laptop and my phone on one private network. Nothing is opened to the public internet.</li>
+          <li><strong>Comes back on its own.</strong> OpenSSH and Tailscale both start when the machine boots. After a Windows Update restart, the desktop is reachable again even though nobody has logged in.</li>
+          <li><strong>Sessions that persist.</strong> My coding-agent sessions run inside psmux, a native Windows version of tmux. I can detach, close the laptop, and reattach later from either device, and the session is still there.</li>
+        </ul>
+      </section>
+
+      <section class="p-section">
+        <h2>What I did</h2>
+        <p>I set up each piece on Windows and made them work together: the private network, remote shell access, and persistent terminal sessions.</p>
+        <p>The hardest part was making the desktop recover without me. Windows Update restarts the machine at times I do not choose, and a setup that only works after someone logs in is no use when I am at school. Having the network and remote access start at boot is what makes the machine always on.</p>
+      </section>
+
+      <section class="p-section">
+        <h2>Results</h2>
+        <p>I use it every day. I start agent sessions on the desktop, leave them running, and come back to them from my laptop or phone.</p>
+      </section>
+
+      <section class="p-section">
+        <h2>Built with</h2>
+        <ul class="p-stack">
+          <li>Tailscale</li>
+          <li>OpenSSH</li>
+          <li>psmux</li>
+          <li>Windows</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="p-next">
+    <div class="wrap">
+      <span>Next project</span>
+      <a href="quill.html">Quill →</a>
+    </div>
+  </footer>
+
+</body>
+</html>

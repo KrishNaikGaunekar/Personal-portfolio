@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Mission Control · Krish Naik Gaunekar</title>
+  <meta name="description" content="A local dashboard for tracking work across projects and AI coding-agent sessions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="project.css" />
+</head>
+<body>
+
+  <header class="p-header">
+    <div class="wrap">
+      <a class="p-logo" href="../index.html">KNG</a>
+      <a class="p-back" href="../index.html#projects-anchor">← All projects</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="p-hero">
+      <div class="wrap">
+        <span class="p-tag">Local dashboard · 2026</span>
+        <h1 class="p-title">Mission Control</h1>
+        <p class="p-lede">A dashboard that runs on my own machine and shows where every project stands, including the AI coding-agent sessions working on them.</p>
+
+        <dl class="p-facts">
+          <div class="p-fact"><dt>Role</dt><dd>Solo build</dd></div>
+          <div class="p-fact"><dt>When</dt><dd>June 2026</dd></div>
+          <div class="p-fact"><dt>Status</dt><dd>In use</dd></div>
+        </dl>
+
+        <figure class="p-shot">
+          <img src="../shots/mission-control.jpg" alt="Dark dashboard with token usage stats at the top and work lanes below, each with a progress bar and its to-dos." />
+          <figcaption>Token stats across the top, and one lane per stream of work with its progress and to-dos.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="wrap p-body">
+      <section class="p-section">
+        <h2>The problem</h2>
+        <p>I work on a lot of projects at once, and many of them have AI coding agents working in separate sessions. It got hard to remember which session was doing what, which branch it was on, and what was still waiting on me. Git and GitHub had the answers, but they were spread across many repos and tabs.</p>
+        <p>I wanted one page that told me the state of everything at a glance.</p>
+      </section>
+
+      <section class="p-section">
+        <h2>How it works</h2>
+        <p>The dashboard is organized into lanes. Each lane is one stream of work.</p>
+        <ul>
+          <li><strong>Lanes.</strong> Each lane shows its owner, a progress bar, its to-dos and blockers, and live git and pull request state.</li>
+          <li><strong>Kanban.</strong> The same lanes also appear as cards on a kanban board.</li>
+          <li><strong>Chats.</strong> A chats view lists every agent session, with a button to resume any of them.</li>
+          <li><strong>Ideas inbox.</strong> Quick ideas go into an inbox that saves to Markdown.</li>
+          <li><strong>Warnings.</strong> It flags stale branches and blocked lanes so they do not sit unnoticed.</li>
+          <li><strong>Token use.</strong> It tracks how many tokens the agent sessions use.</li>
+        </ul>
+      </section>
+
+      <section class="p-section">
+        <h2>What I did</h2>
+        <p>I built it myself. The backend is a FastAPI app in Python. Lanes are defined in YAML files, which keeps them easy to edit by hand or by an agent. For live status the app reads git directly and asks the GitHub CLI for pull request state, so the dashboard shows what is actually in the repos instead of what someone last typed.</p>
+        <p>The hardest part was deciding what should count as stale or blocked. The warnings had to be useful without being noisy, because too many of them and I would stop reading them.</p>
+      </section>
+
+      <section class="p-section">
+        <h2>Results</h2>
+        <p>I use it to decide what to work on next and to pick agent sessions back up where they left off.</p>
+      </section>
+
+      <section class="p-section">
+        <h2>Built with</h2>
+        <ul class="p-stack">
+          <li>Python</li>
+          <li>FastAPI</li>
+          <li>YAML</li>
+          <li>git</li>
+          <li>GitHub CLI</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="p-next">
+    <div class="wrap">
+      <span>Next project</span>
+      <a href="korner-flag.html">Korner Flag →</a>
+    </div>
+  </footer>
+
+</body>
+</html>

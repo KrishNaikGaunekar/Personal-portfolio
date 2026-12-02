@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Reel Router · Krish Naik Gaunekar</title>
+  <meta name="description" content="A local AI pipeline that turns Instagram Reels and YouTube links sent from my phone into sorted, searchable Obsidian notes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="project.css" />
+</head>
+<body>
+
+  <header class="p-header">
+    <div class="wrap">
+      <a class="p-logo" href="../index.html">KNG</a>
+      <a class="p-back" href="../index.html#projects-anchor">← All projects</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="p-hero">
+      <div class="wrap">
+        <span class="p-tag">Local AI · 2026</span>
+        <h1 class="p-title">Reel Router</h1>
+        <p class="p-lede">I send a Reel or a YouTube link from my phone, and my desktop turns it into a sorted note with a summary and the full transcript. Everything except fetching the video runs on my own machine.</p>
+
+        <dl class="p-facts">
+          <div class="p-fact"><dt>Role</dt><dd>Solo project</dd></div>
+          <div class="p-fact"><dt>When</dt><dd>Aug 2026 to now</dd></div>
+          <div class="p-fact"><dt>Status</dt><dd>Running</dd></div>
+          <div class="p-fact"><dt>Runs</dt><dd>Twice daily</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="wrap p-body">
+      <section class="p-section">
+        <h2>The problem</h2>
+        <p>I save a lot of short videos because they have something useful in them. Saving them in an app does not make that information easy to find later. I wanted each video to end up as a real note I could search, sorted into the right place, without uploading my viewing habits or transcripts to a cloud service.</p>
+      </section>
+
+      <section class="p-section">
+        <h2>How it works</h2>
+        <p>The phone side is just a Telegram chat. I paste a link and it joins a queue. At 09:00 and 21:00 my desktop works through that queue.</p>
+        <ul>
+          <li><strong>Get the words.</strong> If a YouTube video already has captions, I use them. Otherwise the video is transcribed locally with Whisper large-v3 through faster-whisper.</li>
+          <li><strong>Sort it.</strong> Qwen 2.5 14B, running through Ollama, places the video in one of nine folders.</li>
+          <li><strong>Write the note.</strong> The same model writes an Obsidian note with a summary, the original link and the full transcript.</li>
+          <li><strong>Handle long videos.</strong> Long transcripts are condensed in chunks so the summary covers the whole video instead of cutting off partway.</li>
+          <li><strong>Ask questions.</strong> I can text the bot a question. It answers only from the notes I have saved, and it tells me when nothing matches.</li>
+        </ul>
+      </section>
+
+      <section class="p-section">
+        <h2>What I did</h2>
+        <p>I built the whole pipeline on my own. That covers the Telegram intake and queue, downloading with yt-dlp, choosing between captions and local transcription, the sorting and note-writing prompts, and the question-answering mode.</p>
+        <p>I put two rules in from the start. First, long videos get condensed in chunks rather than truncated, because a summary of only the first part of a video is misleading. Second, the question mode has to say when my notes do not contain an answer instead of making one up.</p>
+        <p>It runs on my home desktop's RTX 3080, and Windows Task Scheduler starts the two daily runs. Apart from fetching the video itself, nothing leaves the machine.</p>
+      </section>
+
+      <section class="p-section">
+        <h2>Built with</h2>
+        <ul class="p-stack">
+          <li>faster-whisper</li>
+          <li>Whisper large-v3</li>
+          <li>Ollama</li>
+          <li>Qwen 2.5 14B</li>
+          <li>yt-dlp</li>
+          <li>Telegram</li>
+          <li>Obsidian</li>
+          <li>Windows Task Scheduler</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="p-next">
+    <div class="wrap">
+      <span>Next project</span>
+      <a href="ai-daily-brief.html">AI Daily Brief →</a>
+    </div>
+  </footer>
+
+</body>
+</html>

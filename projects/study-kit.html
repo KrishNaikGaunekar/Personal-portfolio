@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Study Kit &amp; Study Tab · Krish Naik Gaunekar</title>
+  <meta name="description" content="Two Obsidian plugins I built for studying: Study Kit for quizzes and ECE lab tools, and Study Tab for a new-tab page with exam countdowns and my calendar." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="project.css" />
+</head>
+<body>
+
+  <header class="p-header">
+    <div class="wrap">
+      <a class="p-logo" href="../index.html">KNG</a>
+      <a class="p-back" href="../index.html#projects-anchor">← All projects</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="p-hero">
+      <div class="wrap">
+        <span class="p-tag">Obsidian plugins · 2026</span>
+        <h1 class="p-title">Study Kit &amp; Study Tab</h1>
+        <p class="p-lede">Two Obsidian plugins I built for my own studying. Study Kit gives me quizzes, practice exams and ECE lab tools inside my notes. Study Tab turns every new tab into a home screen with exam countdowns and my calendar.</p>
+
+        <dl class="p-facts">
+          <div class="p-fact"><dt>Role</dt><dd>Solo developer</dd></div>
+          <div class="p-fact"><dt>When</dt><dd>2026</dd></div>
+          <div class="p-fact"><dt>Status</dt><dd>In use (Study Tab 1.0, Study Kit 0.1)</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="wrap p-body">
+      <section class="p-section">
+        <h2>The problem</h2>
+        <p>All of my course notes live in Obsidian. When I wanted to practice, though, I kept jumping out to other tools: a quiz in one place, a K-map or LC-3 helper in another, and a calendar somewhere else to see how many days I had left before an exam. I wanted the practice tools and the schedule in the same place as the notes I was studying from.</p>
+      </section>
+
+      <section class="p-section">
+        <h2>How it works</h2>
+        <p><strong>Study Kit</strong> is the plugin I study with:</p>
+        <ul>
+          <li>Study engines for quizzes and practice exams, fed by a question bank.</li>
+          <li>A question bank editor, so I can add and fix questions without hand-editing files.</li>
+          <li>ECE lab tools for topics in my courses: K-maps, finite state machines, caches, LC-3 and signals.</li>
+          <li>A study dashboard that pulls it together.</li>
+        </ul>
+        <p><strong>Study Tab</strong> replaces Obsidian's blank new-tab page:</p>
+        <ul>
+          <li>A welcome banner with a photo background. The photos are stored as normal files with my notes, so they sync like everything else.</li>
+          <li>A clock, quick search, study time and a quote.</li>
+          <li>Countdowns to my upcoming exams.</li>
+          <li>My Google Calendar, read through its iCal feed.</li>
+        </ul>
+        <p>Both plugins are set up to run on desktop, iPad and phone.</p>
+      </section>
+
+      <section class="p-section">
+        <h2>What I did</h2>
+        <p>I designed and wrote both plugins myself in TypeScript on the Obsidian plugin API. Study Kit grew out of the practice material I was already making for my ECE classes. Instead of rebuilding a quiz or a lab tool for each exam, I moved that logic into one plugin that any note can use. The hard part is making the lab tools correct for the course material, since a K-map or FSM tool that gives a wrong answer is worse than none.</p>
+        <p>Study Tab came from wanting something useful to look at every time I open a new tab. I built it in November 2026 to replace a third-party new-tab plugin I had been using, and added the Google Calendar feed so my deadlines show up next to my exam countdowns.</p>
+      </section>
+
+      <section class="p-section">
+        <h2>Built with</h2>
+        <ul class="p-stack">
+          <li>TypeScript</li>
+          <li>Obsidian plugin API</li>
+          <li>iCal</li>
+          <li>esbuild</li>
+          <li>Vitest</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="p-next">
+    <div class="wrap">
+      <span>Next project</span>
+      <a href="pico-enigma.html">Pico Enigma →</a>
+    </div>
+  </footer>
+
+</body>
+</html>

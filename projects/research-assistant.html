@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Research Assistant · Krish Naik Gaunekar</title>
+  <meta name="description" content="A single-file Python tool that researches a topic on YouTube, writes linked Obsidian notes, and rewrites part of its own instructions as it gets used." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="project.css" />
+</head>
+<body>
+
+  <header class="p-header">
+    <div class="wrap">
+      <a class="p-logo" href="../index.html">KNG</a>
+      <a class="p-back" href="../index.html#projects-anchor">← All projects</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="p-hero">
+      <div class="wrap">
+        <span class="p-tag">Local AI · 2026</span>
+        <h1 class="p-title">Research Assistant</h1>
+        <p class="p-lede">A research tool I run from the command line. I give it a topic, and it turns the top YouTube videos on that topic into linked notes in my Obsidian vault.</p>
+
+        <dl class="p-facts">
+          <div class="p-fact"><dt>Role</dt><dd>Solo project</dd></div>
+          <div class="p-fact"><dt>When</dt><dd>Aug 2026</dd></div>
+          <div class="p-fact"><dt>Status</dt><dd>Working</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="wrap p-body">
+      <section class="p-section">
+        <h2>The problem</h2>
+        <p>I saved a reel that described a tool like this, but it came with no code. The idea stuck with me. When I want to learn about something, I usually end up watching several videos that cover the same ground in different ways, and I lose track of where they agree and where they differ.</p>
+        <p>I wanted something that would do that first pass of research for me and leave the results in my vault, where the rest of my notes already live.</p>
+      </section>
+
+      <section class="p-section">
+        <h2>How it works</h2>
+        <p>There are two commands. The first one researches a topic:</p>
+        <ul>
+          <li><strong>Search.</strong> It searches YouTube for the topic and takes the top results.</li>
+          <li><strong>Pull captions.</strong> It gets the captions for each video through YouTube InnerTube, so it needs no API key.</li>
+          <li><strong>Write notes.</strong> It writes one Obsidian note per video, plus a synthesis note that compares the videos. All of them link under a topic page.</li>
+        </ul>
+        <p>The second command is <strong>reflect</strong>. It reads past synthesis notes and rewrites part of the tool's own instructions file. That changes how the next research run behaves, so the tool improves the more I use it.</p>
+        <p>The writing can run on a local model through Ollama or on Claude.</p>
+      </section>
+
+      <section class="p-section">
+        <h2>What I did</h2>
+        <p>I built the whole thing starting from the idea in the reel. It is a single Python file that uses only the standard library, so there is nothing to install beyond Python itself.</p>
+        <p>The hardest part was getting captions without an API key. I went through YouTube InnerTube instead, using only what the standard library provides. The reflect command was the other interesting piece. A tool that edits its own instructions needs limits, so reflect only rewrites one part of the file.</p>
+      </section>
+
+      <section class="p-section">
+        <h2>Built with</h2>
+        <ul class="p-stack">
+          <li>Python (stdlib)</li>
+          <li>YouTube InnerTube</li>
+          <li>Ollama</li>
+          <li>Claude</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="p-next">
+    <div class="wrap">
+      <span>Next project</span>
+      <a href="chat-to-vault.html">Chat to Vault →</a>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -127,7 +127,7 @@ function bootSite() {
     initSectionAnimations();
     initCounters();
     initMarquee();
-    initDarkOverlay(0.56, 0.72);
+    // stats section removed, so no dark overlay
     // Refresh after all triggers are created so positions are accurate
     ScrollTrigger.refresh();
   }, 100);
@@ -210,13 +210,44 @@ function initHeroEntrance() {
    of its enter/leave range within the scroll container.
 ───────────────────────────────────────────────── */
 function positionSections() {
-  const totalH = scrollContainer.offsetHeight;
-  document.querySelectorAll('.scroll-section').forEach(section => {
-    const enter = parseFloat(section.dataset.enter) / 100;
-    const leave = parseFloat(section.dataset.leave) / 100;
-    section.style.top = ((enter + leave) / 2 * totalH) + 'px';
+  // Stack sections one after another. Each gap is just big enough that while
+  // one section is centred on screen, its neighbours stay out of view.
+  const vh       = window.innerHeight;
+  const sections = Array.from(document.querySelectorAll('.scroll-section'));
+  const heights  = sections.map(section => {
+    section.style.transform = 'none';
+    // data-hold="N": keep this section on screen for an extra N% of a screen of scrolling
+    section.style.height = '';
+    if (section.dataset.hold) {
+      const inner = section.querySelector('.section-inner');
+      section.style.height = (inner.offsetHeight + vh * parseFloat(section.dataset.hold) / 100) + 'px';
+    }
+    return section.offsetHeight;
   });
+  // For held sections, the visible part is the sticky panel, not the whole section
+  const visible = sections.map((section, i) =>
+    section.dataset.hold ? section.querySelector('.section-inner').offsetHeight : heights[i]);
+  const clearance = h => Math.max(0, (vh - Math.min(h, vh)) / 2);
+  // One gap for every pair of sections: big enough that the shortest section,
+  // when centred, still hides its neighbours. All sections end up equally spaced.
+  const gap = Math.max(...visible.map(clearance)) + vh * 0.32;
+  let y = vh * 0.65; // leave room for the circle-wipe reveal
+  sections.forEach((section, i) => {
+    section.style.top = y + 'px';
+    y += heights[i];
+    if (i < sections.length - 1) {
+      y += gap;
+    }
+  });
+  // Contact is the last section; leave just enough room after it that it ends centred on screen.
+  scrollContainer.style.height = (y + clearance(visible[visible.length - 1])) + 'px';
 }
+
+window.addEventListener('resize', () => {
+  if (!initDone) return;
+  positionSections();
+  ScrollTrigger.refresh();
+});
 
 /* ─────────────────────────────────────────────────
    SECTION ANIMATIONS
@@ -251,7 +282,7 @@ function initSectionAnimations() {
   document.querySelectorAll('.scroll-section').forEach(section => {
     const type    = section.dataset.animation;
     const persist = section.dataset.persist === 'true';
-    const sel     = '.section-label, .section-heading, .section-body, .section-note, .cta-email, .cta-button, .stat';
+    const sel     = '.section-label, .section-heading, .section-body, .section-note, .section-skills, .fan-row, .project, .album-head, .album-track, .album-hint, .cta-email, .cta-buttons, .stat';
     const children = section.querySelectorAll(sel);
     if (!children.length) return;
 
@@ -351,3 +382,47 @@ function initDarkOverlay(enter, leave) {
     }
   });
 }
+
+/* ─────────────────────────────────────────────────
+   PROJECT ALBUM — arrow buttons page through cards
+───────────────────────────────────────────────── */
+(function initAlbum() {
+  const track = document.getElementById('album-track');
+  const prev  = document.getElementById('album-prev');
+  const next  = document.getElementById('album-next');
+  if (!track || !prev || !next) return;
+
+  const step = () => {
+    const card = track.querySelector('.album-card');
+    const gap  = parseFloat(getComputedStyle(track).columnGap) || 16;
+    const per  = Math.max(1, Math.floor(track.clientWidth / (card.offsetWidth + gap)));
+    return per * (card.offsetWidth + gap);
+  };
+  const update = () => {
+    prev.disabled = track.scrollLeft <= 4;
+    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+  };
+  prev.addEventListener('click', () => track.scrollBy({ left: -step() }));
+  next.addEventListener('click', () => track.scrollBy({ left:  step() }));
+  track.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+
+
+/* ─────────────────────────────────────────────────
+   HERO PHOTO — exactly as tall as the three-line name, 4:5
+───────────────────────────────────────────────── */
+function sizeHeroPhoto() {
+  const photo = document.querySelector('.hero-photo');
+  const name  = document.querySelector('.hero-heading');
+  if (!photo || !name) return;
+  if (window.innerWidth <= 768) { photo.style.width = photo.style.height = ''; return; }
+  // Top of "Krish" to the bottom of "Gaunekar" (the EE line below is not included)
+  const h = name.offsetHeight;
+  photo.style.height = h + 'px';
+  photo.style.width  = Math.round(h * 0.8) + 'px';
+}
+sizeHeroPhoto();
+window.addEventListener('resize', sizeHeroPhoto);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeHeroPhoto);

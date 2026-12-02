@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Meeting Scribe · Krish Naik Gaunekar</title>
+  <meta name="description" content="Local meeting notes: records mic and system audio, transcribes and labels speakers on the GPU, and writes an Obsidian note without sending audio off the machine." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="project.css" />
+</head>
+<body>
+
+  <header class="p-header">
+    <div class="wrap">
+      <a class="p-logo" href="../index.html">KNG</a>
+      <a class="p-back" href="../index.html#projects-anchor">← All projects</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="p-hero">
+      <div class="wrap">
+        <span class="p-tag">Local AI · 2026</span>
+        <h1 class="p-title">Meeting Scribe</h1>
+        <p class="p-lede">Meeting notes without sending the audio anywhere. It records the call, transcribes it, labels who said what and writes a summary, all on my own computer.</p>
+
+        <dl class="p-facts">
+          <div class="p-fact"><dt>Role</dt><dd>Solo project</dd></div>
+          <div class="p-fact"><dt>When</dt><dd>Jun 2026</dd></div>
+          <div class="p-fact"><dt>Status</dt><dd>Working</dd></div>
+          <div class="p-fact"><dt>Runs</dt><dd>Locally on the GPU</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="wrap p-body">
+      <section class="p-section">
+        <h2>The problem</h2>
+        <p>Most meeting note tools work by uploading the recording to someone else's server. I wanted the same result, a transcript and a summary, without the audio of a call ever leaving my machine.</p>
+      </section>
+
+      <section class="p-section">
+        <h2>How it works</h2>
+        <p>The tool records two separate tracks and processes them after the call:</p>
+        <ul>
+          <li><strong>Record.</strong> One track is my microphone. The other is system audio, which carries everyone else on the call. System audio is captured through WASAPI loopback, so no virtual audio cable is needed.</li>
+          <li><strong>Transcribe.</strong> Whisper large-v3, through faster-whisper, transcribes both tracks on the GPU.</li>
+          <li><strong>Separate speakers.</strong> pyannote splits the system track by speaker, so other people's lines are labelled separately.</li>
+          <li><strong>Summarise.</strong> A local model through Ollama writes a summary of the meeting.</li>
+          <li><strong>Save.</strong> The result is an Obsidian note with the summary and a transcript labelled by speaker.</li>
+        </ul>
+        <p>There is also a live mode that prints a rough transcript while the call is still going.</p>
+      </section>
+
+      <section class="p-section">
+        <h2>What I did</h2>
+        <p>I built it on my own in Python. The choice I like most is recording the microphone and system audio as two tracks. My own voice is already isolated on the mic track, so speaker separation only has to run on the system track, where the other people are.</p>
+        <p>Capturing system audio through WASAPI loopback was the other key piece. It means there is no extra audio device to install or route.</p>
+        <p>I then connected the transcription, speaker labelling and summary steps so a recording turns into a finished note in my vault, plus the live mode for when I want to follow along during a call.</p>
+      </section>
+
+      <section class="p-section">
+        <h2>Built with</h2>
+        <ul class="p-stack">
+          <li>Python</li>
+          <li>faster-whisper</li>
+          <li>Whisper large-v3</li>
+          <li>pyannote</li>
+          <li>Ollama</li>
+          <li>WASAPI</li>
+          <li>Obsidian</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="p-next">
+    <div class="wrap">
+      <span>Next project</span>
+      <a href="research-assistant.html">Research Assistant →</a>
+    </div>
+  </footer>
+
+</body>
+</html>

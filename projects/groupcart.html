@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>GroupCart · Krish Naik Gaunekar</title>
+  <meta name="description" content="An iMessage agent that builds a shared cart for a group of friends, splits the bill, collects each share, and places the order once everyone has paid." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="project.css" />
+</head>
+<body>
+
+  <header class="p-header">
+    <div class="wrap">
+      <a class="p-logo" href="../index.html">KNG</a>
+      <a class="p-back" href="../index.html#projects-anchor">← All projects</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="p-hero">
+      <div class="wrap">
+        <span class="p-tag">HackNC · 2026</span>
+        <h1 class="p-title">GroupCart</h1>
+        <p class="p-lede">An agent in iMessage that splits group purchases. Friends build a shared cart by reacting to messages, and the bot collects everyone's share before it places the order.</p>
+
+        <dl class="p-facts">
+          <div class="p-fact"><dt>Role</dt><dd>Shopping bot, agent loop and payments</dd></div>
+          <div class="p-fact"><dt>When</dt><dd>Oct 10 to 11, 2026</dd></div>
+          <div class="p-fact"><dt>Status</dt><dd>Hackathon project. Hosted backend taken down after judging.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="wrap p-body">
+      <section class="p-section">
+        <h2>The problem</h2>
+        <p>Buying things as a group is awkward. One person orders, pays for everything, and then has to chase everyone else for their part. Someone always forgets, and the math gets messy once some items are shared and some are not.</p>
+        <p>We wanted the whole thing to happen in the chat where the group is already talking, without anyone fronting the money.</p>
+      </section>
+
+      <section class="p-section">
+        <h2>How it works</h2>
+        <p>You text GroupCart what you want and it replies with options. From there:</p>
+        <ul>
+          <li>Reacting to an option adds it to the cart for whoever reacted.</li>
+          <li>You can start a group, invite friends, and make requests the whole group sees.</li>
+          <li>The bot splits the bill. Shared items are split evenly, personal items go to whoever wanted them, and tax and shipping are split in proportion.</li>
+          <li>Each person gets their own "you owe" message and pays their share.</li>
+          <li>The order is only placed after the last person pays.</li>
+        </ul>
+        <p>We also built a second version for restaurants. You send a photo of the receipt, and it splits the bill across the group with tax and tip included.</p>
+      </section>
+
+      <section class="p-section">
+        <h2>What I did</h2>
+        <p>I wrote the shopping bot in TypeScript. That covered the Gemini tool loop that runs the agent, the shared cart, and the payment flow.</p>
+        <p>The agent works by calling tools. Gemini reads a message and decides whether to search, change the cart, split the bill or request payment. The loop runs that tool, feeds the result back, and repeats until it has a reply to send.</p>
+        <p>For payments I used Capital One's Nessie sandbox API. Every member gets a sandbox checking account and every group gets a pool account. Each share moves from the member into the pool, and the pool pays the retailer. Keeping the cart, the split and the money in sync while several people texted at once was the hardest part of the weekend.</p>
+        <p>The messaging side is built on Photon Spectrum, which connects the bot to iMessage.</p>
+      </section>
+
+      <section class="p-section">
+        <h2>Built with</h2>
+        <ul class="p-stack">
+          <li>TypeScript</li>
+          <li>Gemini</li>
+          <li>Capital One Nessie API</li>
+          <li>Photon Spectrum</li>
+          <li>iMessage</li>
+        </ul>
+      </section>
+
+      <section class="p-section">
+        <div class="p-links">
+          <a class="p-btn ghost" href="https://github.com/KrishNaikGaunekar/groupcart" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="p-next">
+    <div class="wrap">
+      <span>Next project</span>
+      <a href="mission-control.html">Mission Control →</a>
+    </div>
+  </footer>
+
+</body>
+</html>

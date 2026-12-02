@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Paw Plan · Krish Naik Gaunekar</title>
+  <meta name="description" content="An unofficial four-year degree planner for NC State Agribusiness Management students that reads a MyPack degree audit in the browser." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="project.css" />
+</head>
+<body>
+
+  <header class="p-header">
+    <div class="wrap">
+      <a class="p-logo" href="../index.html">KNG</a>
+      <a class="p-back" href="../index.html#projects-anchor">← All projects</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="p-hero">
+      <div class="wrap">
+        <span class="p-tag">Web app · 2026</span>
+        <h1 class="p-title">Paw Plan</h1>
+        <p class="p-lede">An unofficial four-year degree planner for NC State's Agribusiness Management major. Students drop in their MyPack degree audit and get a semester-by-semester plan for the rest of their degree.</p>
+
+        <dl class="p-facts">
+          <div class="p-fact"><dt>Role</dt><dd>Developer</dd></div>
+          <div class="p-fact"><dt>When</dt><dd>Oct 2026</dd></div>
+          <div class="p-fact"><dt>Status</dt><dd>Live</dd></div>
+          <div class="p-fact"><dt>Privacy</dt><dd>Runs entirely in the browser</dd></div>
+        </dl>
+
+        <figure class="p-shot">
+          <img src="../shots/paw-plan.jpg" alt="Paw Plan in NC State red, showing a grid of semesters filled with course cards" />
+          <figcaption>The semester grid, with each course placed as a card.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="wrap p-body">
+      <section class="p-section">
+        <h2>The problem</h2>
+        <p>NC State students get a degree audit from MyPack that lists which requirements are done and which are still open. It is accurate, but it is a long PDF, not a plan. It does not tell you which semester to take a course in, whether you are scheduling something before its prerequisite, or whether one term is much heavier than the rest.</p>
+        <p>Students usually work that out by hand before meeting their advisor. Paw Plan does the first pass for them, for one major: Agribusiness Management.</p>
+      </section>
+
+      <section class="p-section">
+        <h2>How it works</h2>
+        <p>The student uploads their degree audit PDF. Everything after that happens in their browser:</p>
+        <ul>
+          <li>PDF.js reads the audit, and a parser sorts each course into taken, in progress or still needed.</li>
+          <li>The app works out credits taken, in progress and remaining, then lays the remaining courses out across future semesters.</li>
+          <li>Courses can be dragged between semesters, and any course placed before its prerequisites gets flagged.</li>
+          <li>Terms with a heavy load get a warning.</li>
+          <li>A Minor Explorer shows how business, policy and agriculture minors would fit into the plan.</li>
+          <li>The plan saves in the browser on that device, and there is a printable summary to bring to an advising meeting.</li>
+        </ul>
+      </section>
+
+      <section class="p-section">
+        <h2>What I did</h2>
+        <p>Paw Plan started as a single-file prototype. I rebuilt it as a structured project so it would be easier to maintain. The audit parsing and the NC State design tokens carried over from the prototype, and the architecture and interface are new.</p>
+        <p>The hardest part was reading the audit reliably. A PDF has no real table structure, only text placed at positions on a page. The parser rebuilds the audit's rows from those text positions so each course comes out with its status, units, term and grade, and the original line-based parser stays in as a fallback for exports that do not match.</p>
+        <p>Privacy shaped the whole design. A degree audit is a student record, so nothing leaves the browser. There are no accounts and no backend. The site is a static build hosted on GitHub Pages.</p>
+      </section>
+
+      <section class="p-section">
+        <h2>Built with</h2>
+        <ul class="p-stack">
+          <li>JavaScript</li>
+          <li>PDF.js</li>
+          <li>GitHub Pages</li>
+        </ul>
+      </section>
+
+      <section class="p-section">
+        <div class="p-links">
+          <a class="p-btn" href="https://krishnaikgaunekar.github.io/paw-plan/" target="_blank" rel="noopener">Open the live site ↗</a>
+          <a class="p-btn ghost" href="https://github.com/KrishNaikGaunekar/paw-plan" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="p-next">
+    <div class="wrap">
+      <span>Next project</span>
+      <a href="reel-router.html">Reel Router →</a>
+    </div>
+  </footer>
+
+</body>
+</html>

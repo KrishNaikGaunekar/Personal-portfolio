@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AI Daily Brief · Krish Naik Gaunekar</title>
+  <meta name="description" content="A scheduled job that turns the day's Hacker News and Hugging Face posts into one short, ranked read on AI news each morning." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="project.css" />
+</head>
+<body>
+
+  <header class="p-header">
+    <div class="wrap">
+      <a class="p-logo" href="../index.html">KNG</a>
+      <a class="p-back" href="../index.html#projects-anchor">← All projects</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="p-hero">
+      <div class="wrap">
+        <span class="p-tag">Local AI · 2026</span>
+        <h1 class="p-title">AI Daily Brief</h1>
+        <p class="p-lede">One short, ranked read on AI news every morning. A local model does the sorting and summarising, and the brief points out claims that have not been confirmed.</p>
+
+        <dl class="p-facts">
+          <div class="p-fact"><dt>Role</dt><dd>Solo project</dd></div>
+          <div class="p-fact"><dt>When</dt><dd>Aug 2026 to now</dd></div>
+          <div class="p-fact"><dt>Status</dt><dd>Running</dd></div>
+          <div class="p-fact"><dt>Runs</dt><dd>Every morning</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="wrap p-body">
+      <section class="p-section">
+        <h2>The problem</h2>
+        <p>AI news moves fast, and keeping up means scrolling several feeds and reading the same story more than once. A lot of headlines also repeat a company's own claims without saying so. I wanted a single morning read that covered what mattered, skipped what I had already seen, and was honest about how solid each story was.</p>
+      </section>
+
+      <section class="p-section">
+        <h2>How it works</h2>
+        <p>A scheduled Python job runs each morning and goes through a few stages:</p>
+        <ul>
+          <li><strong>Collect.</strong> It pulls about 45 posts from the Hacker News front page and Hugging Face daily papers.</li>
+          <li><strong>Remove repeats.</strong> Stories that an earlier brief already covered are skipped.</li>
+          <li><strong>Filter and summarise locally.</strong> A local 14B model running through Ollama picks the significant items and summarises each one. For Hacker News stories it also notes any pushback in the top comments.</li>
+          <li><strong>Write the brief.</strong> One call to a hosted model writes the final ranked brief and flags anything that is self-reported or unconfirmed.</li>
+          <li><strong>Deliver.</strong> The full note goes into my Obsidian vault, and a short digest is sent to me on Telegram.</li>
+        </ul>
+      </section>
+
+      <section class="p-section">
+        <h2>What I did</h2>
+        <p>I designed and wrote the whole pipeline: the fetchers for both sources, the check for stories already covered, the prompts for the local model, the final writing step and the delivery to Obsidian and Telegram.</p>
+        <p>The main design choice was splitting the work between two models. The local model handles the bulk of the reading, which is most of the text. The hosted model is used once per day, only for the final write-up. That keeps most of the processing on my own machine and keeps the hosted part small.</p>
+        <p>I also cared about trust. Pulling in pushback from the top Hacker News comments, and flagging self-reported or unconfirmed claims, means the brief tells me how much weight to give a story instead of just repeating the headline.</p>
+      </section>
+
+      <section class="p-section">
+        <h2>Built with</h2>
+        <ul class="p-stack">
+          <li>Python</li>
+          <li>Ollama</li>
+          <li>Hacker News API</li>
+          <li>Hugging Face API</li>
+          <li>Telegram</li>
+          <li>Obsidian</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="p-next">
+    <div class="wrap">
+      <span>Next project</span>
+      <a href="meeting-scribe.html">Meeting Scribe →</a>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SkillShare · Krish Naik Gaunekar</title>
+  <meta name="description" content="Continual learning research: can a small language model learn a series of reasoning tasks with reinforcement learning, using one tiny shared weight subspace and no replay?" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="project.css" />
+</head>
+<body>
+
+  <header class="p-header">
+    <div class="wrap">
+      <a class="p-logo" href="../index.html">KNG</a>
+      <a class="p-back" href="../index.html#projects-anchor">← All projects</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="p-hero">
+      <div class="wrap">
+        <span class="p-tag">ML research · 2026</span>
+        <h1 class="p-title">SkillShare</h1>
+        <p class="p-lede">A research project on continual learning. I am testing whether a small language model can learn a series of reasoning tasks with reinforcement learning, one after another, without replaying old data.</p>
+
+        <dl class="p-facts">
+          <div class="p-fact"><dt>Role</dt><dd>Researcher</dd></div>
+          <div class="p-fact"><dt>When</dt><dd>Nov 2026 to now</dd></div>
+          <div class="p-fact"><dt>Status</dt><dd>In progress</dd></div>
+          <div class="p-fact"><dt>Model</dt><dd>Qwen3-0.6B</dd></div>
+        </dl>
+
+        <figure class="p-shot">
+          <img src="../shots/skillshare.png" alt="Heatmap of accuracy on four reasoning tasks after training on each task in sequence, from experiment stage 9" />
+          <figcaption>Accuracy matrix from stage 9: accuracy on four reasoning tasks after training on each in turn. The bottom row shows the forgetting the method aims to fix.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="wrap p-body">
+      <section class="p-section">
+        <h2>The problem</h2>
+        <p>When you fine-tune a language model on a new task, it tends to get worse at the tasks it learned before. This is called catastrophic forgetting. A common fix is to keep replaying old training data alongside the new data, but that means storing past datasets and training on them again and again.</p>
+        <p>I wanted to know whether there is a cheaper way. Can a small model pick up a sequence of reasoning skills through reinforcement learning, with no replay at all, if its updates all live in one tiny shared weight subspace?</p>
+      </section>
+
+      <section class="p-section">
+        <h2>How it works</h2>
+        <p>SkillShare combines three ideas from recent work:</p>
+        <ul>
+          <li>WeGeFT, a parameter-efficient fine-tuning method that generates weight updates from a small set of shared parameters.</li>
+          <li>Skill clusters in the style of PaCa-ViT, so related skills can share structure.</li>
+          <li>Share-style merging, to fold each new task into the same small subspace.</li>
+        </ul>
+        <p>The model is Qwen3-0.6B, trained with GRPO, a reinforcement learning method that scores groups of sampled answers against each other. I benchmark against the Continual Reasoning Gym, which presents reasoning tasks in sequence so you can see how accuracy on each one holds up as new tasks arrive.</p>
+      </section>
+
+      <section class="p-section">
+        <h2>What I did</h2>
+        <p>I am running this research on my own RTX 3080. A 0.6-billion-parameter model is small enough to train on a single consumer GPU, which lets me try ideas without renting compute.</p>
+        <p>I have worked through ten experiment stages so far. Each one is judged by its accuracy matrix: how well the model does on every task after training on each task in turn. The figure above is from stage 9, and its bottom row shows accuracy on earlier tasks dropping after the model moves on. The latest stage compares standard LoRA against SkillShare across five random seeds, so that any gap between them is not just noise from a single run.</p>
+        <p>The hardest part has been measuring honestly. Reinforcement learning on small models is noisy, and it is easy to read a lucky seed as a real improvement. Running several seeds and reading the full matrix, not just the last task, is how I check myself.</p>
+        <p>The work is still in progress, so I am not claiming final results yet.</p>
+      </section>
+
+      <section class="p-section">
+        <h2>Built with</h2>
+        <ul class="p-stack">
+          <li>PyTorch</li>
+          <li>GRPO</li>
+          <li>Qwen3-0.6B</li>
+          <li>Reasoning Gym</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="p-next">
+    <div class="wrap">
+      <span>Next project</span>
+      <a href="paw-plan.html">Paw Plan →</a>
+    </div>
+  </footer>
+
+</body>
+</html>
