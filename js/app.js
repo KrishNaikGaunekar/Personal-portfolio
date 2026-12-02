@@ -11,8 +11,6 @@ function goToTop() {
   window.scrollTo(0, 0);
   if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
 }
-window.addEventListener('beforeunload', () => window.scrollTo(0, 0));
-window.addEventListener('pageshow', (e) => { if (e.persisted) goToTop(); });
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -139,10 +137,13 @@ function bootSite() {
     // stats section removed, so no dark overlay
     // Refresh after all triggers are created so positions are accurate
     ScrollTrigger.refresh();
-    goToTop();
+    if (!restoreProjectsSpot()) goToTop();
   }, 100);
   // Second refresh after fonts/layout settle
-  setTimeout(() => ScrollTrigger.refresh(), 900);
+  setTimeout(() => {
+    ScrollTrigger.refresh();
+    if (returnSpot) jumpToProjects(returnSpot); // layout may have shifted once fonts/images settled
+  }, 900);
 }
 
 /* ─────────────────────────────────────────────────
@@ -437,3 +438,58 @@ function sizeHeroPhoto() {
 sizeHeroPhoto();
 window.addEventListener('resize', sizeHeroPhoto);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeHeroPhoto);
+
+
+/* ─────────────────────────────────────────────────
+   RETURN TO PROJECTS — "← All projects" on a project page
+   (or the browser Back button) lands on the album where you left it
+───────────────────────────────────────────────── */
+const RETURN_KEY = 'kng-projects-spot';
+
+function readSpot() {
+  try { return JSON.parse(sessionStorage.getItem(RETURN_KEY) || 'null'); } catch (e) { return null; }
+}
+
+// Remember the album position whenever someone opens a project
+document.addEventListener('click', (e) => {
+  const link = e.target.closest('.album-more');
+  if (!link) return;
+  const track = document.getElementById('album-track');
+  try {
+    sessionStorage.setItem(RETURN_KEY, JSON.stringify({ albumX: track ? track.scrollLeft : 0, t: Date.now() }));
+  } catch (err) { /* storage blocked: we just open at the top */ }
+});
+
+function restoreProjectsSpot() {
+  const params   = new URLSearchParams(location.search);
+  const nav      = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+  const cameBack = params.get('back') === 'projects' || (nav && nav.type === 'back_forward');
+  if (params.has('back')) history.replaceState(null, '', location.pathname);
+  const spot = readSpot();
+  if (!cameBack || !spot) return false;
+
+  returnSpot = spot;
+  jumpToProjects(spot);
+  return true;
+}
+
+let returnSpot = null;
+function jumpToProjects(spot) {
+  const section = document.getElementById('projects-anchor');
+  const track   = document.getElementById('album-track');
+  if (!section) return;
+  positionSections();
+  const y = heroSection.offsetHeight + section.offsetTop + section.offsetHeight / 2 - window.innerHeight / 2;
+  window.scrollTo(0, y);
+  if (lenis) lenis.scrollTo(y, { immediate: true, force: true });
+  if (track) {
+    track.style.scrollBehavior = 'auto';
+    track.scrollLeft = spot.albumX || 0;
+    track.style.scrollBehavior = '';
+    track.dispatchEvent(new Event('scroll'));
+  }
+  ScrollTrigger.update();
+}
+
+// Back/forward from the browser's page cache: the page is already where it was
+window.addEventListener('pageshow', (e) => { if (e.persisted) ScrollTrigger.refresh(); });
