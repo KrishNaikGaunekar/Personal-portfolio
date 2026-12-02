@@ -3,8 +3,16 @@
    Scroll-driven frame canvas + GSAP + Lenis
 ═══════════════════════════════════════════════════ */
 
-history.scrollRestoration = 'manual';
+/* Always open at the very top, even on refresh (no restored scroll position, no #section jump) */
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+if (location.hash) history.replaceState(null, '', location.pathname + location.search);
 window.scrollTo(0, 0);
+function goToTop() {
+  window.scrollTo(0, 0);
+  if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
+}
+window.addEventListener('beforeunload', () => window.scrollTo(0, 0));
+window.addEventListener('pageshow', (e) => { if (e.persisted) goToTop(); });
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -117,6 +125,7 @@ function bootSite() {
   loader.classList.add('hidden');
   drawFrame(0);
   initLenis();
+  goToTop();
 
   // Small delay lets the browser fully paint the layout before measuring sections
   setTimeout(() => {
@@ -130,6 +139,7 @@ function bootSite() {
     // stats section removed, so no dark overlay
     // Refresh after all triggers are created so positions are accurate
     ScrollTrigger.refresh();
+    goToTop();
   }, 100);
   // Second refresh after fonts/layout settle
   setTimeout(() => ScrollTrigger.refresh(), 900);
@@ -141,8 +151,9 @@ function bootSite() {
    hijacks native scroll events directly. scrollerProxy
    is for custom overflow scroll containers only.
 ───────────────────────────────────────────────── */
+let lenis = null;
 function initLenis() {
-  const lenis = new Lenis({
+  lenis = new Lenis({
     duration: 1.2,
     easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     smoothWheel: true,
