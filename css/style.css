@@ -959,3 +959,55 @@ body {
 .album-more { margin-top: auto; }
 
 .section-edu { margin-top: 1.25rem !important; padding-top: 1rem; border-top: 1px solid var(--line); }
+
+/* ─────────────────────────────────────────────
+   PHONES — layout + Safari fixes
+───────────────────────────────────────────── */
+.hint-touch { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .hint-desktop { display: none; }
+  .hint-touch { display: inline; }
+}
+
+@media (max-width: 768px) {
+  /* Hero: photo stacked above the name, centred in the visible screen
+     (svh = the screen height with Safari's toolbars showing, so it never jumps) */
+  .hero-standalone {
+    height: 100vh;
+    height: 100svh;
+    align-items: center;
+    padding: 5rem 6vw 4.5rem;
+  }
+  .hero-row { display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem; width: 100%; }
+  .hero-photo {
+    position: relative;
+    top: auto; right: auto;
+    order: -1;
+    width: min(46vw, 200px);
+    aspect-ratio: 4 / 5;
+  }
+  .hero-heading { font-size: clamp(3.6rem, 17vw, 5.5rem); }
+  .hero-sub { margin-top: 1rem; font-size: 0.85rem; }
+  .scroll-indicator { bottom: 1.25rem; }
+
+  /* Frosted blur over the moving canvas is expensive on iPhones and makes
+     scrolling stutter; the panels are already 93% opaque, so drop it */
+  .section-content .section-inner,
+  .projects-inner,
+  .cta-inner { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(247,246,243,0.97); }
+
+  /* Contact: keep a side gutter and give both buttons the same width */
+  .section-cta { padding-left: 5vw; padding-right: 5vw; }
+  .cta-inner { padding: 2.25rem 1.25rem; }
+  .cta-buttons { flex-direction: column; align-items: center; }
+  .cta-button { width: 100%; max-width: 240px; text-align: center; }
+}
+@media (max-width: 768px) {
+  .site-header { padding: 1.1rem 5vw; gap: 0.75rem; }
+  .site-header nav { gap: 0.8rem; }
+  .site-header nav a { font-size: 0.68rem; letter-spacing: 0.04em; }
+  .hero-sub { letter-spacing: 0.06em; }
+}
+@media (max-width: 360px) {
+  .site-header nav a[href="#about-anchor"] { display: none; }
+}

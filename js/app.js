@@ -14,6 +14,23 @@ function goToTop() {
 
 gsap.registerPlugin(ScrollTrigger);
 
+/* Phones: Safari/Chrome grow and shrink the screen height as the address bar
+   hides and shows while you scroll. Re-laying out on every one of those makes
+   the page jump, so on touch devices only a WIDTH change (rotation) re-lays out,
+   and the layout uses one stable height measured at load. */
+const IS_TOUCH = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+ScrollTrigger.config({ ignoreMobileResize: true });
+let layoutW = window.innerWidth;
+let layoutH = window.innerHeight;
+function viewH() { return IS_TOUCH ? layoutH : window.innerHeight; }
+function isRealResize() {
+  const w = window.innerWidth;
+  if (IS_TOUCH && w === layoutW) return false;   // address bar only
+  layoutW = w;
+  layoutH = window.innerHeight;
+  return true;
+}
+
 const TOTAL_FRAMES = 300;  // must match the number of frames in /frames/
 const IMAGE_SCALE  = 0.85; // 0.82–0.90: padded cover, avoids cropping
 
@@ -38,7 +55,7 @@ const dpr = window.devicePixelRatio || 1;
 
 function resizeCanvas() {
   const W = window.innerWidth;
-  const H = window.innerHeight;
+  const H = viewH();
   canvas.width  = W * dpr;
   canvas.height = H * dpr;
   canvas.style.width  = W + 'px';
@@ -47,7 +64,12 @@ function resizeCanvas() {
 }
 
 resizeCanvas();
-window.addEventListener('resize', () => { resizeCanvas(); drawFrame(currentFrameIdx); });
+let lastResizeReal = true;
+window.addEventListener('resize', () => {
+  lastResizeReal = isRealResize();
+  if (!lastResizeReal) return;
+  resizeCanvas(); drawFrame(currentFrameIdx);
+});
 
 /* ─────────────────────────────────────────────────
    FRAME ANIMATION — pre-extracted image sequence
@@ -224,7 +246,7 @@ function initHeroEntrance() {
 function positionSections() {
   // Stack sections one after another. Each gap is just big enough that while
   // one section is centred on screen, its neighbours stay out of view.
-  const vh       = window.innerHeight;
+  const vh       = viewH();
   const sections = Array.from(document.querySelectorAll('.scroll-section'));
   const heights  = sections.map(section => {
     section.style.transform = 'none';
@@ -256,7 +278,7 @@ function positionSections() {
 }
 
 window.addEventListener('resize', () => {
-  if (!initDone) return;
+  if (!initDone || !lastResizeReal) return;
   positionSections();
   ScrollTrigger.refresh();
 });
@@ -436,7 +458,7 @@ function sizeHeroPhoto() {
   photo.style.width  = Math.round(h * 0.8) + 'px';
 }
 sizeHeroPhoto();
-window.addEventListener('resize', sizeHeroPhoto);
+window.addEventListener('resize', () => { if (lastResizeReal) sizeHeroPhoto(); });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeHeroPhoto);
 
 
@@ -479,7 +501,7 @@ function jumpToProjects(spot) {
   const track   = document.getElementById('album-track');
   if (!section) return;
   positionSections();
-  const y = heroSection.offsetHeight + section.offsetTop + section.offsetHeight / 2 - window.innerHeight / 2;
+  const y = heroSection.offsetHeight + section.offsetTop + section.offsetHeight / 2 - viewH() / 2;
   window.scrollTo(0, y);
   if (lenis) lenis.scrollTo(y, { immediate: true, force: true });
   if (track) {
