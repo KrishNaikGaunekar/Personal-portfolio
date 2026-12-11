@@ -79,6 +79,6 @@
   </footer>
 
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "064769b3a27a41ffaacaf59947296265"}'></script><!-- End Cloudflare Web Analytics -->
-  <script>try{navigator.sendBeacon('https://stats.krishnaikgaunekar.com/hit',JSON.stringify({path:location.pathname,ref:document.referrer}))}catch(e){}</script>
+  <script>try{fetch('https://edge.krishnaikgaunekar.com/p',{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({path:location.pathname,ref:document.referrer})}).catch(function(){})}catch(e){}</script>
 </body>
 </html>
