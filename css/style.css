@@ -1011,3 +1011,14 @@ body {
 @media (max-width: 360px) {
   .site-header nav a[href="#about-anchor"] { display: none; }
 }
+
+/* About: 2x2 grid (three teams + Letterboxd), slightly wider panel */
+#about-anchor .section-inner { max-width: 640px; }
+.fan-row {
+  grid-template-columns: repeat(2, minmax(0, 190px));
+  gap: 1rem;
+  justify-content: center;
+}
+.fan-link { color: inherit; text-decoration: none; display: block; min-width: 0; }
+.fan-link .fan-art { padding: 18%; }
+.fan-link figcaption { color: var(--ink); }

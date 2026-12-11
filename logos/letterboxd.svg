@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 52" role="img" aria-label="Letterboxd">
+  <defs>
+    <clipPath id="lb-o"><circle cx="26" cy="26" r="24"/></clipPath>
+    <clipPath id="lb-b"><circle cx="106" cy="26" r="24"/></clipPath>
+  </defs>
+  <circle cx="26" cy="26" r="24" fill="#ff8000"/>
+  <circle cx="106" cy="26" r="24" fill="#40bcf4"/>
+  <circle cx="66" cy="26" r="24" fill="#00e054"/>
+  <circle cx="66" cy="26" r="24" fill="#556678" clip-path="url(#lb-o)"/>
+  <circle cx="66" cy="26" r="24" fill="#556678" clip-path="url(#lb-b)"/>
+</svg>
