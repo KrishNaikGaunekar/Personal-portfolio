@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Clash Agent · Krish Naik Gaunekar</title>
+  <meta name="description" content="A vision-language model that plans Clash of Clans attacks, with one LoRA adapter per town hall, trained and scored in a battle simulator." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="project.css" />
+</head>
+<body>
+
+  <header class="p-header">
+    <div class="wrap">
+      <a class="p-logo" href="../index.html">KNG</a>
+      <a class="p-back" href="../index.html?back=projects">← All projects</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="p-hero">
+      <div class="wrap">
+        <span class="p-tag">AI research · 2026</span>
+        <h1 class="p-title">Clash Agent</h1>
+        <p class="p-lede">A vision-language model that looks at a Clash of Clans village and plans the attack: which troops to use, where to drop them and when to use spells.</p>
+
+        <dl class="p-facts">
+          <div class="p-fact"><dt>Role</dt><dd>Solo project</dd></div>
+          <div class="p-fact"><dt>When</dt><dd>Dec 2026</dd></div>
+          <div class="p-fact"><dt>Status</dt><dd>In progress</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="wrap p-body">
+      <section class="p-section">
+        <h2>The problem</h2>
+        <p>Planning a good attack means reading a base at a glance: where the key defences are, where the walls funnel troops, and which side to start from. I wanted to see whether a small model running on my own GPU could learn that, and learn it from results rather than from someone else's plans.</p>
+      </section>
+
+      <section class="p-section">
+        <h2>How it works</h2>
+        <ul>
+          <li><strong>A simulator as the judge.</strong> Every plan is played out in an open-source battle simulator, which reports stars and destruction. That score is what the model learns from.</li>
+          <li><strong>One adapter per town hall.</strong> Armies, defences and good strategies differ a lot between town hall levels. Each level gets its own small LoRA adapter on one shared vision-language base model, so it fits on a 10 GB GPU and new levels can be added without retraining the others. Town hall 12 is first.</li>
+          <li><strong>Two stages of training.</strong> First supervised fine-tuning on strong plans found by an evolutionary search in the simulator, plus plans from a Claude "teacher". Then reinforcement learning with GRPO, using the simulator's result as the reward.</li>
+          <li><strong>The same picture in training and use.</strong> One rendering function draws the village image the model sees, so what it trains on matches what it is shown later.</li>
+        </ul>
+      </section>
+
+      <section class="p-section">
+        <h2>What I did</h2>
+        <p>I designed the whole pipeline: the bridge from Python to the simulator, village generation, the expert search that builds the training set, the fine-tuning and GRPO training code, and an evaluation harness that tracks stars, destruction and three-star rate against simpler planners.</p>
+        <p>It also has a dashboard and an overlay that shows what the model sees and why it chose a plan, so I can check its reasoning instead of only its score.</p>
+      </section>
+
+      <section class="p-section">
+        <h2>Results</h2>
+        <p>The pipeline runs end to end, and training on my RTX 3080 is under way. It is a research project: results come from the simulator and may not carry over exactly to the real game.</p>
+        <p class="p-note">Unofficial fan project. Not affiliated with or endorsed by Supercell.</p>
+      </section>
+
+      <section class="p-section">
+        <h2>Built with</h2>
+        <ul class="p-stack">
+          <li>Python</li>
+          <li>PyTorch</li>
+          <li>Qwen-VL</li>
+          <li>LoRA (PEFT)</li>
+          <li>GRPO (TRL)</li>
+          <li>Node.js</li>
+          <li>Claude API</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="p-next">
+    <div class="wrap p-pager">
+      <a class="p-prev-link" href="mission-control.html"><span>← Previous project</span>Mission Control</a>
+      <a class="p-next-link" href="korner-flag.html"><span>Next project →</span>Korner Flag</a>
+    </div>
+  </footer>
+
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "064769b3a27a41ffaacaf59947296265"}'></script><!-- End Cloudflare Web Analytics -->
+  <script>try{fetch('https://edge.krishnaikgaunekar.com/p',{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({path:location.pathname,ref:document.referrer})}).catch(function(){})}catch(e){}</script>
+</body>
+</html>
