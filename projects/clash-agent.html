@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="project.css" />
+  <link rel="stylesheet" href="project.css?v=20261230" />
 </head>
 <body>
 
@@ -35,6 +35,13 @@
     </section>
 
     <div class="wrap p-body">
+      <figure class="p-shot p-video">
+        <video controls playsinline preload="none" width="1280" height="720" poster="../videos/clash-agent-poster.jpg" aria-label="Clash Agent demo video">
+          <source src="../videos/clash-agent-demo.mp4" type="video/mp4" />
+        </video>
+        <figcaption>Demo, no sound. The agent detects the buildings, picks where to deploy and runs the attack, then collects resources and starts upgrades. Recorded in an Android emulator and sped up in places.</figcaption>
+      </figure>
+
       <section class="p-section">
         <h2>The problem</h2>
         <p>Planning a good attack means reading a base at a glance: where the key defences are, where the walls funnel troops, and which side to start from. I wanted to see whether a small model running on my own GPU could learn that, and learn it from results rather than from someone else's plans.</p>
@@ -58,7 +65,7 @@
 
       <section class="p-section">
         <h2>Results</h2>
-        <p>The pipeline runs end to end, and training on my RTX 3080 is under way. It is a research project: results come from the simulator and may not carry over exactly to the real game.</p>
+        <p>The pipeline runs end to end, and training on my RTX 3080 is under way. It is a research project: training scores come from the simulator and may not carry over exactly to the real game.</p>
         <p class="p-note">Unofficial fan project. Not affiliated with or endorsed by Supercell.</p>
       </section>
 
@@ -80,7 +87,7 @@
   <footer class="p-next">
     <div class="wrap p-pager">
       <a class="p-prev-link" href="mission-control.html"><span>← Previous project</span>Mission Control</a>
-      <a class="p-next-link" href="korner-flag.html"><span>Next project →</span>Korner Flag</a>
+      <a class="p-next-link" href="screentime-stakes.html"><span>Next project →</span>Screentime Stakes</a>
     </div>
   </footer>
 

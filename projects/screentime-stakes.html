@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Screentime Stakes · Krish Naik Gaunekar</title>
+  <meta name="description" content="Gamble your screen time, not your money. A daily time budget you can bet at blackjack and poker, or earn back with puzzles and reading." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="project.css?v=20261230" />
+</head>
+<body>
+
+  <header class="p-header">
+    <div class="wrap">
+      <a class="p-logo" href="../index.html">KNG</a>
+      <a class="p-back" href="../index.html?back=projects">← All projects</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="p-hero">
+      <div class="wrap">
+        <span class="p-tag">Web app · 2026</span>
+        <h1 class="p-title">Screentime Stakes</h1>
+        <p class="p-lede">Gamble your screen time, not your money. You get a daily time budget for the sites you want to cut back on, and you can bet it at blackjack or poker to win more or lose it.</p>
+
+        <dl class="p-facts">
+          <div class="p-fact"><dt>Role</dt><dd>Solo project</dd></div>
+          <div class="p-fact"><dt>When</dt><dd>Dec 2026</dd></div>
+          <div class="p-fact"><dt>Status</dt><dd>Web version live. Extension and Android app in progress.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="wrap p-body">
+      <figure class="p-shot p-video">
+        <video controls playsinline preload="none" width="1920" height="1200" poster="../videos/screentime-stakes-poster.jpg" aria-label="Screentime Stakes demo video">
+          <source src="../videos/screentime-stakes-demo.mp4" type="video/mp4" />
+        </video>
+        <figcaption>A 90-second tour of the web version, no sound.</figcaption>
+      </figure>
+
+      <section class="p-section">
+        <h2>The problem</h2>
+        <p>Screen time limits are easy to ignore. You tap past the reminder and keep scrolling. I wanted a limit with something at stake, where your time is worth thinking about before you spend it.</p>
+      </section>
+
+      <section class="p-section">
+        <h2>How it works</h2>
+        <ul>
+          <li><strong>A daily budget.</strong> You start each day with a set amount of time for the sites you want to limit.</li>
+          <li><strong>Bet it.</strong> Stake minutes at blackjack or Texas Hold'em against the dealer or bots. Win and your balance grows. Lose and it shrinks.</li>
+          <li><strong>Or earn it.</strong> Solve a sudoku, crossword, nonogram or mental math round, or read the daily article and answer questions about it. There is a daily cap on extra time.</li>
+          <li><strong>Group challenges.</strong> Friends share a daily checklist, and nobody gets the bonus time until everyone finishes.</li>
+          <li><strong>Then it blocks.</strong> The Chrome extension tracks time on your limited sites and blocks them when the balance reaches zero.</li>
+        </ul>
+      </section>
+
+      <section class="p-section">
+        <h2>Under the hood</h2>
+        <p>The website, the Chrome extension and the phone app all run on one TypeScript engine. It handles the rules of both card games, the poker bots and the time bank, and every change to your balance is written to a ledger.</p>
+        <p>Bets are held in escrow while a hand is in play, so the same minutes can't be spent twice. Tables with friends are designed to be dealt on the server, so nobody can see another player's cards.</p>
+      </section>
+
+      <section class="p-section">
+        <h2>Built with</h2>
+        <ul class="p-stack">
+          <li>TypeScript</li>
+          <li>React</li>
+          <li>Vite</li>
+          <li>Chrome extension (MV3)</li>
+          <li>Expo</li>
+          <li>Kotlin</li>
+          <li>Supabase</li>
+        </ul>
+      </section>
+
+      <section class="p-section">
+        <div class="p-links">
+          <a class="p-btn" href="https://screentime-stakes.vercel.app" target="_blank" rel="noopener">Try it live ↗</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="p-next">
+    <div class="wrap p-pager">
+      <a class="p-prev-link" href="clash-agent.html"><span>← Previous project</span>Clash Agent</a>
+      <a class="p-next-link" href="korner-flag.html"><span>Next project →</span>Korner Flag</a>
+    </div>
+  </footer>
+
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "064769b3a27a41ffaacaf59947296265"}'></script><!-- End Cloudflare Web Analytics -->
+  <script>try{fetch('https://edge.krishnaikgaunekar.com/p',{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({path:location.pathname,ref:document.referrer})}).catch(function(){})}catch(e){}</script>
+</body>
+</html>
