@@ -418,29 +418,156 @@ function initDarkOverlay(enter, leave) {
 }
 
 /* ─────────────────────────────────────────────────
-   PROJECT ALBUM — arrow buttons page through cards
+   PROJECT ALBUM — endless row: drifts, drags, and loops back to the start.
+   Cards keep their place in the grid and are shifted with transform.
 ───────────────────────────────────────────────── */
-(function initAlbum() {
+const album = (function initAlbum() {
   const track = document.getElementById('album-track');
   const prev  = document.getElementById('album-prev');
   const next  = document.getElementById('album-next');
-  if (!track || !prev || !next) return;
+  if (!track || !prev || !next) return null;
 
-  const step = () => {
-    const card = track.querySelector('.album-card');
-    const gap  = parseFloat(getComputedStyle(track).columnGap) || 16;
-    const per  = Math.max(1, Math.floor(track.clientWidth / (card.offsetWidth + gap)));
-    return per * (card.offsetWidth + gap);
+  const cards = [...track.querySelectorAll('.album-card')];
+  const N     = cards.length;
+  const calm  = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const DRIFT = 0.2;   // cards per second
+  const LEAD  = 3;     // cards kept to the left of the first visible one
+  const wrap  = (n) => ((n % N) + N) % N;
+  const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+
+  let pos = 0, vel = 0, target = null, lean = 0, unit = 1;   // pos is measured in cards
+  let drag = null, moved = false, hover = false, focused = false, running = false, last = 0;
+
+  track.classList.add('is-endless');
+
+  const slot = (i) => wrap(i - pos + LEAD) - LEAD;
+  function draw() {
+    cards.forEach((card, i) => {
+      card.style.transform = `translate3d(${(slot(i) - i) * unit}px,0,0) skewX(${lean}deg)`;
+    });
+  }
+  function measure() {
+    unit = cards[1].offsetLeft - cards[0].offsetLeft || 1;
+    draw();
+  }
+  function goTo(p) {
+    vel = 0;
+    if (calm.matches) { pos = p; target = null; draw(); } else { target = p; }
+  }
+
+  function frame(now) {
+    if (!running) return;
+    const dt = Math.min((now - last) / 1000, 0.05);
+    const from = pos;
+    last = now;
+    if (!drag) {
+      if (target !== null) {
+        pos += (target - pos) * (1 - Math.exp(-dt * 8));
+        if (Math.abs(target - pos) < 0.001) { pos = target; target = null; }
+      } else {
+        const rest = hover || focused || calm.matches ? 0 : DRIFT;
+        vel += (rest - vel) * (1 - Math.exp(-dt * 2.4));
+        pos += vel * dt;
+      }
+    }
+    const speed = dt ? (pos - from) / dt : 0;
+    lean += ((calm.matches ? 0 : clamp(speed * -0.9, -7, 7)) - lean) * (1 - Math.exp(-dt * 8));
+    if (Math.abs(lean) < 0.01) lean = 0;
+    draw();
+    requestAnimationFrame(frame);
+  }
+  // Only animate while the row is on screen
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting && !running) {
+      running = true;
+      last = performance.now();
+      requestAnimationFrame(frame);
+    } else if (!entry.isIntersecting) {
+      running = false;
+    }
+  }).observe(track);
+
+  const step = (dir) => goTo(Math.round(target ?? pos) + dir);
+  prev.addEventListener('click', () => step(-1));
+  next.addEventListener('click', () => step(1));
+  track.addEventListener('keydown', (e) => {
+    const dir = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (dir) { e.preventDefault(); step(dir); }
+  });
+
+  // Pause for the mouse and for keyboard focus
+  const panel = track.closest('.projects-inner') || track;
+  panel.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hover = true; });
+  panel.addEventListener('pointerleave', () => { hover = false; });
+  panel.addEventListener('focusin', (e) => {
+    if (!e.target.matches(':focus-visible')) return;
+    focused = true;
+    const i = cards.findIndex((card) => card.contains(e.target));
+    if (i < 0) return;
+    const s = slot(i);
+    if (s < 0 || (s + 1) * unit > track.clientWidth) goTo(pos + s);
+  });
+  panel.addEventListener('focusout', () => { focused = false; });
+
+  // Drag or swipe, then let go to throw
+  track.addEventListener('pointerdown', (e) => {
+    if (e.button || !e.isPrimary) return;
+    moved = false;
+    target = null;
+    vel = 0;
+    drag = { id: e.pointerId, x: e.clientX, from: pos, t: performance.now(), at: pos };
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x;
+    if (!moved && Math.abs(dx) < 6) return;
+    moved = true;
+    track.classList.add('is-dragging');
+    pos = drag.from - dx / unit;
+    const now = performance.now();
+    const dt = (now - drag.t) / 1000;
+    if (dt > 0.008) {
+      vel = vel * 0.4 + ((pos - drag.at) / dt) * 0.6;
+      drag.t = now;
+      drag.at = pos;
+    }
+    draw();
+  });
+  const release = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    vel = performance.now() - drag.t > 90 || calm.matches ? 0 : clamp(vel, -14, 14);
+    drag = null;
+    track.classList.remove('is-dragging');
   };
-  const update = () => {
-    prev.disabled = track.scrollLeft <= 4;
-    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+  window.addEventListener('pointerup', release);
+  window.addEventListener('pointercancel', release);
+  track.addEventListener('dragstart', (e) => e.preventDefault());
+  // Letting go of a drag over "Learn more" must not open the project
+  track.addEventListener('click', (e) => {
+    if (!moved) return;
+    moved = false;
+    e.preventDefault();
+    e.stopPropagation();
+  }, true);
+
+  // Trackpad side-scroll, or Shift + wheel
+  track.addEventListener('wheel', (e) => {
+    const dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+    if (!dx) return;
+    e.preventDefault();
+    target = null;
+    vel = 0;
+    pos += dx / unit;
+    draw();
+  }, { passive: false });
+
+  new ResizeObserver(measure).observe(track);
+  measure();
+
+  return {
+    get: () => wrap(pos),
+    set: (p) => { pos = p; vel = 0; target = null; draw(); },
   };
-  prev.addEventListener('click', () => track.scrollBy({ left: -step() }));
-  next.addEventListener('click', () => track.scrollBy({ left:  step() }));
-  track.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  update();
 })();
 
 
@@ -476,9 +603,8 @@ function readSpot() {
 document.addEventListener('click', (e) => {
   const link = e.target.closest('.album-more');
   if (!link) return;
-  const track = document.getElementById('album-track');
   try {
-    sessionStorage.setItem(RETURN_KEY, JSON.stringify({ albumX: track ? track.scrollLeft : 0, t: Date.now() }));
+    sessionStorage.setItem(RETURN_KEY, JSON.stringify({ albumPos: album ? album.get() : 0, t: Date.now() }));
   } catch (err) { /* storage blocked: we just open at the top */ }
 });
 
@@ -498,18 +624,12 @@ function restoreProjectsSpot() {
 let returnSpot = null;
 function jumpToProjects(spot) {
   const section = document.getElementById('projects-anchor');
-  const track   = document.getElementById('album-track');
   if (!section) return;
   positionSections();
   const y = heroSection.offsetHeight + section.offsetTop + section.offsetHeight / 2 - viewH() / 2;
   window.scrollTo(0, y);
   if (lenis) lenis.scrollTo(y, { immediate: true, force: true });
-  if (track) {
-    track.style.scrollBehavior = 'auto';
-    track.scrollLeft = spot.albumX || 0;
-    track.style.scrollBehavior = '';
-    track.dispatchEvent(new Event('scroll'));
-  }
+  if (album) album.set(spot.albumPos || 0);
   ScrollTrigger.update();
 }
 

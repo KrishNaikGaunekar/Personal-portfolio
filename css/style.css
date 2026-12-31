@@ -1022,3 +1022,25 @@ body {
 .fan-link { color: inherit; text-decoration: none; display: block; min-width: 0; }
 .fan-link .fan-art { padding: 18%; }
 .fan-link figcaption { color: var(--ink); }
+
+/* Projects: endless row. app.js adds .is-endless; without it the row scrolls normally */
+.album-track.is-endless {
+  --edge: 2.25rem;
+  overflow: hidden;
+  overflow: clip;
+  scroll-snap-type: none;
+  margin: -6px calc(var(--edge) * -1) 0;
+  padding: 6px var(--edge) 0.5rem;
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--edge), #000 calc(100% - var(--edge)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--edge), #000 calc(100% - var(--edge)), transparent);
+}
+.album-track.is-endless.is-dragging { cursor: grabbing; }
+.album-track.is-endless:focus-visible { outline-offset: -3px; }
+/* The row moves cards with transform, so the hover lift uses translate */
+.is-endless .album-card { will-change: transform; transition: translate 0.25s var(--ease-out), border-color 0.25s; }
+.is-endless .album-card:hover { transform: none; translate: 0 -4px; }
+@media (max-width: 768px) { .album-track.is-endless { --edge: 1.5rem; } }
